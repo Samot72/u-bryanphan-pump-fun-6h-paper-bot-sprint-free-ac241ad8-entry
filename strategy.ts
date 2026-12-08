@@ -107,19 +107,18 @@ export interface Params {
   maxExposureSol: number;
 }
 
-// Settings traded with. v1 graded -1.206 SOL, v2 -0.456 SOL on the dev window
-// (house pilots: momentum -9.61, reversion -3.95, sniper -0.49, equal-weight
-// -0.02 on 5 coins only). All archetypes lose on this window: a few coins make
-// nearly all gains, the rest bleed. v3 therefore gets MORE selective (only
-// strong breakouts), sizes winners up (stake 0.5, harder pyramid), and lets
-// runners ride (wider trail, longer hold, calmer fade exit) while losers are
-// still cut at -20%.
+// Settings traded with. v1 graded -1.206 SOL, v2 -0.456 SOL, v3 -0.488 SOL on
+// the dev window (house pilots: momentum -9.61, reversion -3.95, sniper -0.49,
+// equal-weight -0.02 on 5 coins only). v3's bigger stakes and wider trail did
+// not help, so v2's settings are kept: tighter entries, faster exits, small
+// probes. The dev window is one noisy 24h sample; v2 is the best-scoring,
+// lowest-fee variant and is kept rather than overfit further.
 export const DEFAULT_PARAMS: Params = {
   window: 40,
-  minNetSol: 1.5,
+  minNetSol: 1.0,
   minBuys: 6,
   minBuyers: 6,
-  minPriceUp: 0.15,
+  minPriceUp: 0.12,
   maxPriceUp: 2.0,
   accel: 1,
   nearHigh: 0.99,
@@ -127,33 +126,33 @@ export const DEFAULT_PARAMS: Params = {
   maxDevBuySol: 0.5,
   minRqSol: 2,
   maxRqSol: 80,
-  minAge: 300,
-  stakeSol: 0.5,
+  minAge: 600,
+  stakeSol: 0.3,
   minBuySol: 0.01,
   buySlipBps: 1000,
   stopLoss: 0.2,
-  trail: 0.35,
-  trailArm: 0.1,
+  trail: 0.2,
+  trailArm: 0.05,
   fadeWindow: 20,
-  fadeNetSol: 1.0,
-  bigSellSol: 3.0,
-  maxHold: 2400,
+  fadeNetSol: 0.3,
+  bigSellSol: 2.0,
+  maxHold: 800,
   cooldown: 200,
   maxEntries: 2,
   pyramid: true,
-  holdIfUp: 0.1,
-  initialSol: 0.15,
-  addSol: 0.15,
-  addStep: 0.05,
-  addIfUp: 0.05,
+  holdIfUp: 0.15,
+  initialSol: 0.1,
+  addSol: 0.1,
+  addStep: 0.03,
+  addIfUp: 0.03,
   addNetSol: 0.5,
   maxMain: 5,
   targetCoins: 25,
-  targetFills: 200,
+  targetFills: 220,
   paceSecs: 21600,
-  probeSol: 0.01,
+  probeSol: 0.02,
   maxProbes: 1,
-  maxExposureSol: 5,
+  maxExposureSol: 4,
 };
 
 const LAMPORTS = 1e9;
