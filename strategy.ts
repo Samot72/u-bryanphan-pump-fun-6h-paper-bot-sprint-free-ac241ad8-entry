@@ -107,18 +107,20 @@ export interface Params {
   maxExposureSol: number;
 }
 
-// Settings traded with. v1 graded -1.206 SOL, v2 -0.456 SOL, v3 -0.488 SOL on
-// the dev window; v2 stress (10 copies): median -0.37, 8/10 lost money — the
-// score leans on the window's own coins. v4 tries the "selective sniper"
-// direction the dev leaderboard's best entry hints at: far fewer, stronger
-// entries with bigger size, ridden longer. Kept only if it beats v2 on both
-// the dev grade and the stress median.
+// Settings traded with. Dev-window grades: v1 -1.206, v2 -0.456, v3 -0.488,
+// v4 -0.495 SOL (house pilots: momentum -9.61, reversion -3.95, sniper -0.49,
+// equal-weight -0.02 on 5 coins only, guardrails failed). v2 stress (10
+// copies): median -0.37, p10 -0.49, p90 +0.09, 8/10 lost money — the score
+// leans on the window's own coins, as the kit warns. v2 is kept: best dev
+// score, lowest fees, guardrails met. No variant tested is robustly positive
+// on this one 24h sample; further tuning would be overfitting it, and the
+// final 6h window is different data.
 export const DEFAULT_PARAMS: Params = {
   window: 40,
-  minNetSol: 2.0,
-  minBuys: 8,
-  minBuyers: 8,
-  minPriceUp: 0.2,
+  minNetSol: 1.0,
+  minBuys: 6,
+  minBuyers: 6,
+  minPriceUp: 0.12,
   maxPriceUp: 2.0,
   accel: 1,
   nearHigh: 0.99,
@@ -127,25 +129,25 @@ export const DEFAULT_PARAMS: Params = {
   minRqSol: 2,
   maxRqSol: 80,
   minAge: 600,
-  stakeSol: 0.5,
+  stakeSol: 0.3,
   minBuySol: 0.01,
   buySlipBps: 1000,
   stopLoss: 0.2,
-  trail: 0.25,
-  trailArm: 0.08,
+  trail: 0.2,
+  trailArm: 0.05,
   fadeWindow: 20,
-  fadeNetSol: 0.5,
+  fadeNetSol: 0.3,
   bigSellSol: 2.0,
-  maxHold: 1200,
+  maxHold: 800,
   cooldown: 200,
   maxEntries: 2,
   pyramid: true,
   holdIfUp: 0.15,
-  initialSol: 0.2,
-  addSol: 0.15,
-  addStep: 0.05,
-  addIfUp: 0.05,
-  addNetSol: 1.0,
+  initialSol: 0.1,
+  addSol: 0.1,
+  addStep: 0.03,
+  addIfUp: 0.03,
+  addNetSol: 0.5,
   maxMain: 5,
   targetCoins: 25,
   targetFills: 220,
