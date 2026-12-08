@@ -108,17 +108,17 @@ export interface Params {
 }
 
 // Settings traded with. v1 graded -1.206 SOL, v2 -0.456 SOL, v3 -0.488 SOL on
-// the dev window (house pilots: momentum -9.61, reversion -3.95, sniper -0.49,
-// equal-weight -0.02 on 5 coins only). v3's bigger stakes and wider trail did
-// not help, so v2's settings are kept: tighter entries, faster exits, small
-// probes. The dev window is one noisy 24h sample; v2 is the best-scoring,
-// lowest-fee variant and is kept rather than overfit further.
+// the dev window; v2 stress (10 copies): median -0.37, 8/10 lost money — the
+// score leans on the window's own coins. v4 tries the "selective sniper"
+// direction the dev leaderboard's best entry hints at: far fewer, stronger
+// entries with bigger size, ridden longer. Kept only if it beats v2 on both
+// the dev grade and the stress median.
 export const DEFAULT_PARAMS: Params = {
   window: 40,
-  minNetSol: 1.0,
-  minBuys: 6,
-  minBuyers: 6,
-  minPriceUp: 0.12,
+  minNetSol: 2.0,
+  minBuys: 8,
+  minBuyers: 8,
+  minPriceUp: 0.2,
   maxPriceUp: 2.0,
   accel: 1,
   nearHigh: 0.99,
@@ -127,25 +127,25 @@ export const DEFAULT_PARAMS: Params = {
   minRqSol: 2,
   maxRqSol: 80,
   minAge: 600,
-  stakeSol: 0.3,
+  stakeSol: 0.5,
   minBuySol: 0.01,
   buySlipBps: 1000,
   stopLoss: 0.2,
-  trail: 0.2,
-  trailArm: 0.05,
+  trail: 0.25,
+  trailArm: 0.08,
   fadeWindow: 20,
-  fadeNetSol: 0.3,
+  fadeNetSol: 0.5,
   bigSellSol: 2.0,
-  maxHold: 800,
+  maxHold: 1200,
   cooldown: 200,
   maxEntries: 2,
   pyramid: true,
   holdIfUp: 0.15,
-  initialSol: 0.1,
-  addSol: 0.1,
-  addStep: 0.03,
-  addIfUp: 0.03,
-  addNetSol: 0.5,
+  initialSol: 0.2,
+  addSol: 0.15,
+  addStep: 0.05,
+  addIfUp: 0.05,
+  addNetSol: 1.0,
   maxMain: 5,
   targetCoins: 25,
   targetFills: 220,
